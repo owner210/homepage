@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My projects and agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="top">
+    <h1 id="owner"></h1>
+    <p id="tagline"></p>
+    <div class="board" id="board" aria-label="Project status summary"></div>
+  </header>
+
+  <main>
+    <section id="projects" aria-labelledby="p-h">
+      <div class="bar">
+        <h2 id="p-h">Projects</h2>
+        <div class="tools">
+          <label class="sr" for="q">Search projects</label>
+          <input id="q" type="search" placeholder="Search projects">
+          <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+        </div>
+      </div>
+      <ul class="rows" id="rows"></ul>
+      <p class="empty" id="empty" hidden>No projects match. Clear the search or pick a different status.</p>
+    </section>
+
+    <section id="agents" aria-labelledby="a-h">
+      <div class="bar"><h2 id="a-h">AI agents</h2></div>
+      <ul class="roster" id="roster"></ul>
+    </section>
+  </main>
+
+  <footer><p id="foot"></p></footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+:root{
+  --bg:#e8edf0; --panel:#f6f8f9; --ink:#142129; --muted:#556670; --line:#c5d0d6;
+  --accent:#2a55e0; --accent-ink:#fff;
+  --active:#1a9a62; --paused:#d99a10; --idea:#8a63d2; --shipped:#2a55e0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1a20; --panel:#16252d; --ink:#e6eef2; --muted:#93a6b0; --line:#2a3c46; --accent:#7b9bff; --accent-ink:#0f1a20;
+    --active:#3ccf8e; --paused:#f0b73a; --idea:#b799f0; --shipped:#7b9bff;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--body)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--accent);color:var(--accent-ink);padding:.5rem .8rem;z-index:5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.top{max-width:68rem;margin:0 auto;padding:4rem 1.5rem 2rem}
+h1{font:800 clamp(2.4rem,7vw,5rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 .6rem}
+#tagline{font-size:1.15rem;color:var(--muted);max-width:40rem;margin:0 0 2rem}
+
+/* The status board: one bar, segmented by project status */
+.board{display:grid;gap:.6rem}
+.strip{display:flex;height:.9rem;border-radius:.45rem;overflow:hidden;background:var(--line)}
+.strip span{display:block;min-width:.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.95rem}
+.legend b{font:600 1.1rem var(--display)}
+
+main{max-width:68rem;margin:0 auto;padding:0 1.5rem 3rem}
+section{margin-top:3rem}
+.bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;
+  border-bottom:2px solid var(--ink);padding-bottom:.7rem}
+h2{font:700 1.8rem/1 var(--display);margin:0;letter-spacing:-.01em}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+input[type=search]{font:inherit;padding:.45rem .7rem;border:1px solid var(--line);border-radius:.4rem;
+  background:var(--panel);color:var(--ink);min-width:12rem}
+.filters{display:flex;gap:.3rem;flex-wrap:wrap}
+.filters button{font:inherit;font-size:.9rem;padding:.4rem .75rem;border:1px solid var(--line);border-radius:2rem;
+  background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+ul{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:.4rem 1fr;gap:0 1.2rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.rows .tick{border-radius:.2rem;background:var(--c)}
+.rows h3{font:700 1.4rem/1.2 var(--display);margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+.badge{font:500 .85rem var(--body);color:var(--c)}
+.rows p{margin:.3rem 0 .7rem;max-width:42rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.92rem;color:var(--muted)}
+.meta a,.roster a{color:var(--accent);font-weight:500}
+.chips{display:inline-flex;gap:.35rem;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:.3rem;padding:0 .45rem;font-size:.85rem;color:var(--ink)}
+.next{margin-top:.6rem;font-size:.95rem}
+.next strong{font-weight:600}
+.empty{color:var(--muted);padding:1.5rem 0}
+
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.2rem}
+.roster li{background:var(--panel);padding:1.2rem}
+.roster h3{font:700 1.25rem var(--display);margin:0}
+.roster .maker{color:var(--muted);font-size:.9rem;margin:0 0 .7rem}
+.roster dl{margin:0;font-size:.95rem}
+.roster dt{font-weight:600;margin-top:.5rem}
+.roster dd{margin:0}
+.roster .used{margin-top:.8rem;font-size:.9rem;color:var(--muted)}
+
+footer{max-width:68rem;margin:0 auto;padding:1rem 1.5rem 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.top{padding-top:2.5rem} input[type=search]{min-width:0;width:100%}}
+@media (prefers-reduced-motion:no-preference){.strip span{transition:flex-grow .4s}}
